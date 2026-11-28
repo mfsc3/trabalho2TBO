@@ -87,7 +87,7 @@ vector<int> kmp(istream &texto, const string &padrao){
         }
         
         if(indice_padrao == padrao.size()){
-            indices_ocorrencia.push_back(i - padrao.size());
+            indices_ocorrencia.push_back(i - padrao.size() + 1);
             indice_padrao = vetor_falha[--indice_padrao]; 
         }
 
