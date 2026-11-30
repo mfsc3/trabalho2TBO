@@ -1,6 +1,7 @@
 #include <vector>
 #include <string>
 #include <istream>
+#include "ordenacao.h"
 
 using namespace std;
 

@@ -2,6 +2,7 @@
 #include <vector>
 #include <fstream>
 #include <string>
+#include "kmp.h"
 
 using namespace std;
 
