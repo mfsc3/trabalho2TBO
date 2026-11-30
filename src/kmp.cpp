@@ -14,44 +14,6 @@ vector<int> buscarComCoringa(istream &texto, const string& padrao);
 
 vector<string> dividirPadrao(const string& padrao, char delimitador, vector<int>& offsets);
 
-int main(){
-
-    //vector<char> texto = {'a', 'b', 'c', 'a', 'c', 'd', 'a', 'b', 'c', 'd', 'a', 'b', 'c', 'a', 'b', 'c', 'd', 'a', 'b', 'c', 'd', 'b', 'c', 'a'};
-
-    ifstream texto("poema.txt");
-    if (!texto) return 1;
-
-    string padrao;
-
-    cout << "Digite o que voce procura:" << endl;
-    cin >> padrao;
-
-    vector<int> resultado = buscarComCoringa(texto, padrao);
-
-    for(int i = 0; i < resultado.size(); i++){
-        cout << resultado[i] << "\n";
-    }
-
-    return 0;
-}
-
-/*
-a b c d 
-
-a b a b c d 
-0 0 
-i   j
-
-a r a r a q u a r a 
-0 0 1 2 3 0
-0 1 2 3 4 5 6 7 8 9
-      i   j
-
-aux = 1
-i = 3
-j = 5
-*/
-
 vector<int> failure_function(const string &padrao){
     int i = 0, j = 0;
 

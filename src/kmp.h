@@ -7,5 +7,10 @@
 
 using namespace std;
 
-vector<int> failure_function(const std::string &padrao);
-vector<int> kmp(std::istream &texto, const std::string &padrao);
+vector<int> failure_function(const string &padrao);
+
+vector<int> kmp(istream &texto,const string &padrao);
+
+vector<int> buscarComCoringa(istream &texto, const string& padrao);
+
+vector<string> dividirPadrao(const string& padrao, char delimitador, vector<int>& offsets);
