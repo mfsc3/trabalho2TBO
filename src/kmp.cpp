@@ -2,6 +2,7 @@
 #include <vector>
 #include <fstream>
 #include <string>
+#include "kmp.h"
 
 using namespace std;
 
@@ -95,8 +96,8 @@ vector<int> kmp(istream &texto, const string &padrao){
             indice_padrao++;
         }
         
-        if(indice_padrao == padrao_aux.size()){
-            indices_ocorrencia.push_back(i - padrao_aux.size() + 1);
+        if(indice_padrao == padrao.size()){
+            indices_ocorrencia.push_back(i - padrao.size() + 1);
             indice_padrao = vetor_falha[--indice_padrao]; 
         }
 
