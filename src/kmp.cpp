@@ -1,4 +1,5 @@
 #include <iostream>
+#include <sstream>
 #include <vector>
 #include <fstream>
 #include <string>
@@ -74,4 +75,25 @@ vector<int> kmp(istream &texto, const string &padrao){
     }
 
     return indices_ocorrencia;
+}
+
+void buscaKMP(const string &texto){
+    cout << "Digite a palavra a buscar: ";
+    string padrao;
+    if(!getline(cin, padrao) || padrao.empty())
+        return;
+
+    istringstream fluxo(texto);
+    vector<int> resultado = kmp(fluxo, padrao);
+
+    cout << "Quantidade de ocorrências da palavra \"" << padrao << "\": " << resultado.size() << "\n";
+
+    if(!resultado.empty()){
+        cout << "Índices: ";
+        for(size_t i = 0; i < resultado.size(); i++){
+            if(i > 0) cout << ", ";
+            cout << resultado[i];
+        }
+        cout << "\n";
+    }
 }

@@ -1,58 +1,83 @@
 #include <iostream>
-#include <fstream>
-#include <sstream>
 #include <string>
 #include <vector>
 
 #include "kmp.h"
+#include "ortografia.h"
+#include "texto.h"
 
 using namespace std;
 
-bool ler_arquivo(const string &caminho, string &conteudo);
-
-int main()
+int main(int argc, char *argv[])
 {
-    string texto;
-    if (!ler_arquivo("../dados/poema.txt", texto))
+    string caminhoTexto;
+    if (argc > 1)
     {
-        cerr << "Erro ao abrir o arquivo de texto.\n";
+        caminhoTexto = argv[1];
+    }
+    else
+    {
+        caminhoTexto = resolverCaminho("../dados/poema.txt", "dados/poema.txt");
+    }
+
+    string caminhoDicionario;
+    if (argc > 2)
+    {
+        caminhoDicionario = argv[2];
+    }
+    else
+    {
+        caminhoDicionario = resolverCaminho("../dados/dicionario.txt", "dados/dicionario.txt");
+    }
+
+    string texto;
+    if (!lerArquivo(caminhoTexto, texto))
+    {
+        cerr << "Erro ao abrir o arquivo de texto: " << caminhoTexto << "\n";
         return 1;
     }
 
-    while (true)
+    cout << "Texto carregado: " << caminhoTexto << "\n";
+
+    vector<string> dicionario;
+    if (!carregarDicionario(caminhoDicionario, dicionario))
     {
-        cout << "\nDigite a palavra a buscar (Enter vazio para sair): ";
-        string padrao;
-        if (!getline(cin, padrao) || padrao.empty())
-            break;
-
-        istringstream fluxo(texto);
-        vector<int> resultado = kmp(fluxo, padrao);
-
-        cout << "Quantidade de ocorrências da palavra " << padrao << ": " << resultado.size() << "\n";
-
-        if (!resultado.empty())
-        {
-            cout << "Índices: ";
-            for (size_t i = 0; i < resultado.size(); i++)
-            {
-                if (i > 0)
-                    cout << ", ";
-                cout << resultado[i];
-            }
-            cout << "\n";
-        }
+        cerr << "Erro ao abrir o arquivo de dicionário: " << caminhoDicionario << "\n";
+        return 1;
     }
-    return 0;
-}
 
-bool ler_arquivo(const string &caminho, string &conteudo)
-{
-    ifstream arq(caminho);
-    if (!arq)
-        return false;
-    stringstream buffer;
-    buffer << arq.rdbuf();
-    conteudo = buffer.str();
-    return true;
+    int opcao = 0;
+    do
+    {
+        cout << "\nEscolha uma opção:\n"
+             << "  1 - Marcar erros ortográficos no texto do arquivo\n"
+             << "  2 - Digitar um texto e verificar erros ortográficos\n"
+             << "  3 - Buscar palavra no texto (KMP)\n"
+             << "  0 - Sair\n"
+             << "Opção: ";
+
+        cin >> opcao;
+        cin.ignore();
+
+        switch (opcao)
+        {
+            case 1:
+                verificarOrtografia(texto, dicionario);
+                break;
+            case 2:
+                verificarOrtografiaDigitada(dicionario);
+                break;
+            case 3:
+                buscaKMP(texto);
+                break;
+            case 0:
+                cout << "Saindo...\n";
+                break;
+            default:
+                cout << "Opção inválida.\n";
+                break;
+        }
+    } while (opcao != 0);
+
+    return 0;
 }
