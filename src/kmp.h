@@ -4,6 +4,7 @@
 #include <string>
 #include <istream>
 
+
 using namespace std;
 
 vector<int> failure_function(const std::string &padrao);
