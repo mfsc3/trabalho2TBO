@@ -7,6 +7,8 @@
 
 using namespace std;
 
-vector<int> failure_function(const std::string &padrao);
-vector<int> kmp(std::istream &texto, const std::string &padrao);
+vector<int> failure_function(const string &padrao);
+
+vector<int> kmp(istream &texto,const string &padrao);
+
 void buscaKMP(const std::string &texto);

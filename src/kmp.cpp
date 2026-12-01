@@ -7,10 +7,6 @@
 
 using namespace std;
 
-vector<int> failure_function(const string &padrao);
-
-vector<int> kmp(istream &texto,const string &padrao);
-
 vector<int> failure_function(const string &padrao){
     int i = 0, j = 0;
 

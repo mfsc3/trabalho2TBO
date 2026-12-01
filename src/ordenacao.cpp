@@ -77,7 +77,7 @@ void mergeSortRec(vector<string>& v, int ini, int fim, bool (*comp)(const string
     intercalar(v, ini, meio, fim, comp);
 }
 
-void ordenarERemoverDuplicatas(vector<string>& v, bool ordenarComoData = false) {
+void ordenarERemoverDuplicatas(vector<string>& v, bool ordenarComoData) {
     if (v.empty()) return;
 
     mergeSortRec(v, 0, (int)v.size() - 1,
