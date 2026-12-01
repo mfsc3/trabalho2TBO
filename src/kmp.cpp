@@ -7,22 +7,9 @@
 
 using namespace std;
 
-/*
-a b c d 
+vector<int> failure_function(const string &padrao);
 
-a b a b c d 
-0 0 
-i   j
-
-a r a r a q u a r a 
-0 0 1 2 3 0
-0 1 2 3 4 5 6 7 8 9
-      i   j
-
-aux = 1
-i = 3
-j = 5
-*/
+vector<int> kmp(istream &texto,const string &padrao);
 
 vector<int> failure_function(const string &padrao){
     int i = 0, j = 0;
@@ -53,16 +40,18 @@ vector<int> kmp(istream &texto, const string &padrao){
     int indice_padrao = 0;
     long long i = 0;
     char c;
-    vector<int> vetor_falha = failure_function(padrao);
+    string padrao_aux = padrao;
+
+    vector<int> vetor_falha = failure_function(padrao_aux);
     vector<int> indices_ocorrencia;
 
     while(texto.get(c)){
 
-        while(indice_padrao > 0 && c != padrao[indice_padrao]){
+        while(indice_padrao > 0 && c != padrao_aux[indice_padrao]){
             indice_padrao = vetor_falha[indice_padrao - 1];
         }
 
-        if(indice_padrao < padrao.size() && c == padrao[indice_padrao]){
+        if(indice_padrao < padrao_aux.size() && c == padrao_aux[indice_padrao]){
             indice_padrao++;
         }
         
