@@ -23,3 +23,11 @@ string resolverCaminho(const string &padraoSrc, const string &padraoRaiz);
 string normalizarMinusculas(const string &palavra);
 
 vector<PalavraTexto> extrairPalavras(const string &texto);
+
+vector<string> separarLetras(const string &palavra);
+
+string juntarLetras(const vector<string> &letras);
+
+void ordenarEDeduplicar(vector<string> &lista);
+
+bool carregarDicionario(const string &caminho, vector<string> &dicionario);

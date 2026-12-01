@@ -62,11 +62,47 @@ int main(int argc, char *argv[])
         switch (opcao)
         {
             case 1:
-                verificarOrtografia(texto, dicionario);
+            {
+                vector<ErroOrtografico> erros = verificarOrtografia(texto, dicionario);
+                if (!erros.empty())
+                {
+                    cout << "\nDeseja ver sugestões de correção? (s/n): ";
+                    char resposta;
+                    cin >> resposta;
+                    cin.ignore();
+
+                    if (resposta == 's' || resposta == 'S')
+                    {
+                        mostrarSugestoesCorrecao(erros, dicionario);
+                    }
+                    else
+                    {
+                        cout << "Voltando ao menu...\n";
+                    }
+                }
                 break;
+            }
             case 2:
-                verificarOrtografiaDigitada(dicionario);
+            {
+                vector<ErroOrtografico> erros = verificarOrtografiaDigitada(dicionario);
+                if (!erros.empty())
+                {
+                    cout << "\nDeseja ver sugestões de correção? (s/n): ";
+                    char resposta;
+                    cin >> resposta;
+                    cin.ignore();
+
+                    if (resposta == 's' || resposta == 'S')
+                    {
+                        mostrarSugestoesCorrecao(erros, dicionario);
+                    }
+                    else
+                    {
+                        cout << "Voltando ao menu...\n";
+                    }
+                }
                 break;
+            }
             case 3:
                 buscaKMP(texto);
                 break;

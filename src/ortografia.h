@@ -9,7 +9,10 @@ using namespace std;
 
 using ErroOrtografico = PalavraTexto;
 
-bool carregarDicionario(const string &caminho, vector<string> &dicionario);
+struct SugestaoCorrecao {
+    string palavra;
+    int distancia;
+};
 
 vector<ErroOrtografico> encontrarErrosOrtograficos(
     const string &texto,
@@ -23,6 +26,22 @@ string marcarErrosNoTexto(
     const string &sufixo = "]"
 );
 
-void verificarOrtografia(const string &texto, const vector<string> &dicionario);
+vector<ErroOrtografico> verificarOrtografia(
+    const string &texto,
+    const vector<string> &dicionario
+);
 
-void verificarOrtografiaDigitada(const vector<string> &dicionario);
+vector<ErroOrtografico> verificarOrtografiaDigitada(const vector<string> &dicionario);
+
+vector<string> gerarEdicoesDistancia1(const string &palavra);
+
+vector<SugestaoCorrecao> sugerirCorrecoes(
+    const string &palavraErrada,
+    const vector<string> &dicionario,
+    int maxSugestoes = 5
+);
+
+void mostrarSugestoesCorrecao(
+    const vector<ErroOrtografico> &erros,
+    const vector<string> &dicionario
+);

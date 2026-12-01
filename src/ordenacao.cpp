@@ -29,3 +29,15 @@ void merge_sort(vector<string> &L_aux, int e, int d, vector<string> &L) {
     }
 }
 
+void insertionSort(vector<string> &L, function<bool(const string &, const string &)> vemAntes) {
+    int n = static_cast<int>(L.size());
+    for (int i = 1; i < n; i++) {
+        int j = i - 1;
+        string valor = L[i];
+        while (j >= 0 && vemAntes(valor, L[j])) {
+            L[j + 1] = L[j];
+            j--;
+        }
+        L[j + 1] = valor;
+    }
+}

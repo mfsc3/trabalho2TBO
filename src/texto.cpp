@@ -4,6 +4,8 @@
 #include <iostream>
 #include <sstream>
 
+#include "ordenacao.h"
+
 using namespace std;
 
 namespace {
@@ -12,8 +14,6 @@ bool ehLetraAscii(unsigned char c) {
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
 
-// Letras latinas acentuadas em UTF-8 (bloco Latin-1 Supplement: U+00C0..U+00FF,
-// exceto os símbolos de multiplicação 0x97 e divisão 0xB7).
 bool ehLetraUtf8Latina(unsigned char b1, unsigned char b2) {
     if (b1 != 0xC3) return false;
     return (b2 >= 0x80 && b2 <= 0x96) ||
@@ -21,7 +21,6 @@ bool ehLetraUtf8Latina(unsigned char b1, unsigned char b2) {
            (b2 >= 0xB8 && b2 <= 0xBF);
 }
 
-// Retorna o tamanho em bytes (1 ou 2) se houver uma letra em texto[pos], ou 0 caso contrário.
 size_t tamanhoLetra(const string &texto, size_t pos) {
     unsigned char b1 = static_cast<unsigned char>(texto[pos]);
     if (ehLetraAscii(b1)) {
@@ -36,7 +35,7 @@ size_t tamanhoLetra(const string &texto, size_t pos) {
     return 0;
 }
 
-} // namespace
+}
 
 bool lerArquivo(const string &caminho, string &conteudo) {
     ifstream arq(caminho);
@@ -76,7 +75,6 @@ string normalizarMinusculas(const string &palavra) {
             i++;
         } else if (b1 == 0xC3 && i + 1 < palavra.size()) {
             unsigned char b2 = static_cast<unsigned char>(palavra[i + 1]);
-            // Converte maiúsculas acentuadas (À..Ö e Ø..Þ) para minúsculas somando 0x20.
             if ((b2 >= 0x80 && b2 <= 0x96) || (b2 >= 0x98 && b2 <= 0x9E)) {
                 b2 = static_cast<unsigned char>(b2 + 0x20);
             }
@@ -118,4 +116,71 @@ vector<PalavraTexto> extrairPalavras(const string &texto) {
     }
 
     return palavras;
+}
+
+vector<string> separarLetras(const string &palavra) {
+    vector<string> letras;
+    size_t i = 0;
+    while (i < palavra.size()) {
+        unsigned char b1 = static_cast<unsigned char>(palavra[i]);
+        if (b1 < 0x80) {
+            letras.push_back(palavra.substr(i, 1));
+            i++;
+        } else if ((b1 & 0xE0) == 0xC0 && i + 1 < palavra.size()) {
+            letras.push_back(palavra.substr(i, 2));
+            i += 2;
+        } else if ((b1 & 0xF0) == 0xE0 && i + 2 < palavra.size()) {
+            letras.push_back(palavra.substr(i, 3));
+            i += 3;
+        } else {
+            letras.push_back(palavra.substr(i, 1));
+            i++;
+        }
+    }
+    return letras;
+}
+
+string juntarLetras(const vector<string> &letras) {
+    string resultado;
+    for (const string &letra : letras) {
+        resultado += letra;
+    }
+    return resultado;
+}
+
+void ordenarEDeduplicar(vector<string> &lista) {
+    if (lista.size() <= 1) return;
+
+    vector<string> aux = lista;
+    merge_sort(aux, 0, static_cast<int>(lista.size()), lista);
+
+    size_t escrita = 1;
+    for (size_t i = 1; i < lista.size(); i++) {
+        if (lista[i] != lista[escrita - 1]) {
+            lista[escrita++] = lista[i];
+        }
+    }
+    lista.resize(escrita);
+}
+
+bool carregarDicionario(const string &caminho, vector<string> &dicionario) {
+    ifstream arq(caminho);
+    if (!arq) return false;
+
+    dicionario.clear();
+    string linha;
+    while (getline(arq, linha)) {
+        if (!linha.empty() && linha.back() == '\r') {
+            linha.pop_back();
+        }
+        if (linha.empty()) continue;
+
+        dicionario.push_back(normalizarMinusculas(linha));
+    }
+
+    ordenarEDeduplicar(dicionario);
+
+    cout << "Dicionário carregado e ordenado: " << dicionario.size() << " palavras únicas\n";
+
+    return true;
 }
