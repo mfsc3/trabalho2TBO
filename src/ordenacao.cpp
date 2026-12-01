@@ -41,3 +41,54 @@ void insertionSort(vector<string> &L, function<bool(const string &, const string
         L[j + 1] = valor;
     }
 }
+
+bool menorOuIgualAlfabetico(const string& a, const string& b) {
+    return a <= b;
+}
+
+bool menorOuIgualData(const string& a, const string& b) {
+    string chaveA = a.substr(6, 4) + a.substr(3, 2) + a.substr(0, 2);
+    string chaveB = b.substr(6, 4) + b.substr(3, 2) + b.substr(0, 2);
+    return chaveA <= chaveB;
+}
+
+void intercalar(vector<string>& v, int ini, int meio, int fim, bool (*comp)(const string&, const string&)) {
+    vector<string> aux;
+    aux.reserve(fim - ini + 1);
+
+    int i = ini, j = meio + 1;
+    while (i <= meio && j <= fim) {
+        if (comp(v[i], v[j])) aux.push_back(v[i++]);
+        else aux.push_back(v[j++]);
+    }
+    while (i <= meio) aux.push_back(v[i++]);
+    while (j <= fim) aux.push_back(v[j++]);
+
+    for (size_t k = 0; k < aux.size(); k++) {
+        v[ini + (int)k] = aux[k];
+    }
+}
+
+void mergeSortRec(vector<string>& v, int ini, int fim, bool (*comp)(const string&, const string&)) {
+    if (ini >= fim) return;
+    int meio = ini + (fim - ini) / 2;
+    mergeSortRec(v, ini, meio, comp);
+    mergeSortRec(v, meio + 1, fim, comp);
+    intercalar(v, ini, meio, fim, comp);
+}
+
+void ordenarERemoverDuplicatas(vector<string>& v, bool ordenarComoData = false) {
+    if (v.empty()) return;
+
+    mergeSortRec(v, 0, (int)v.size() - 1,
+                 ordenarComoData ? menorOuIgualData : menorOuIgualAlfabetico);
+
+    vector<string> unicos;
+    unicos.push_back(v[0]);
+    for (size_t i = 1; i < v.size(); i++) {
+        if (v[i] != v[i - 1]) {
+            unicos.push_back(v[i]);
+        }
+    }
+    v = unicos;
+}
