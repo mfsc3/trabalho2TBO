@@ -31,3 +31,5 @@ string juntarLetras(const vector<string> &letras);
 void ordenarEDeduplicar(vector<string> &lista);
 
 bool carregarDicionario(const string &caminho, vector<string> &dicionario);
+
+string escolherArquivoTexto(const string &pastaSrc, const string &pastaRaiz);

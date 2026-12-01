@@ -3,6 +3,7 @@
 #include <vector>
 #include <fstream>
 #include <string>
+#include "buscaCoringa.h"
 #include "kmp.h"
 
 using namespace std;
@@ -63,15 +64,15 @@ vector<int> kmp(istream &texto, const string &padrao){
 }
 
 void buscaKMP(const string &texto){
-    cout << "Digite a palavra a buscar: ";
+    cout << "Digite o padrão a buscar (use * como coringa): ";
     string padrao;
     if(!getline(cin, padrao) || padrao.empty())
         return;
 
     istringstream fluxo(texto);
-    vector<int> resultado = kmp(fluxo, padrao);
+    vector<int> resultado = buscarComCoringa(fluxo, padrao);
 
-    cout << "Quantidade de ocorrências da palavra \"" << padrao << "\": " << resultado.size() << "\n";
+    cout << "Quantidade de ocorrências do padrão \"" << padrao << "\": " << resultado.size() << "\n";
 
     if(!resultado.empty()){
         cout << "Índices: ";

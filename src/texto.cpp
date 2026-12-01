@@ -1,5 +1,6 @@
 #include "texto.h"
 
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -183,4 +184,55 @@ bool carregarDicionario(const string &caminho, vector<string> &dicionario) {
     cout << "Dicionário carregado e ordenado: " << dicionario.size() << " palavras únicas\n";
 
     return true;
+}
+
+
+//só p/ usuario poder escolher o texto, feito 100% com IA
+string escolherArquivoTexto(const string &pastaSrc, const string &pastaRaiz) {
+    string pasta;
+    if (filesystem::is_directory(pastaSrc)) {
+        pasta = pastaSrc;
+    } else if (filesystem::is_directory(pastaRaiz)) {
+        pasta = pastaRaiz;
+    } else {
+        return "";
+    }
+
+    vector<string> nomes;
+    for (const auto &entrada : filesystem::directory_iterator(pasta)) {
+        if (!entrada.is_regular_file()) continue;
+        if (entrada.path().extension() != ".txt") continue;
+
+        string nome = entrada.path().filename().string();
+        if (nome == "dicionario.txt") continue;
+
+        nomes.push_back(nome);
+    }
+
+    if (nomes.empty()) return "";
+
+    ordenarEDeduplicar(nomes);
+
+    cout << "Arquivos disponíveis em " << pasta << ":\n";
+    for (size_t i = 0; i < nomes.size(); i++) {
+        cout << "  " << (i + 1) << " - " << nomes[i] << "\n";
+    }
+
+    int escolha = 0;
+    while (escolha < 1 || escolha > static_cast<int>(nomes.size())) {
+        cout << "Escolha o número do arquivo: ";
+        if (!(cin >> escolha)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            escolha = 0;
+            cout << "Opção inválida.\n";
+            continue;
+        }
+        cin.ignore();
+        if (escolha < 1 || escolha > static_cast<int>(nomes.size())) {
+            cout << "Opção inválida.\n";
+        }
+    }
+
+    return pasta + "/" + nomes[escolha - 1];
 }
